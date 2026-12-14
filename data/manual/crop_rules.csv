@@ -1,0 +1,71 @@
+crop_id,display_en,display_hi,season,feature,rule_type,min,opt_min,opt_max,max,categories,weight,comment
+paddy,Paddy,धान,kharif,soil_texture_class,categorical,,,,,1|2|4|5|7,1,Draft USDA texture suitability; KVK Gumla must review.
+paddy,Paddy,धान,kharif,ph,range,4.5,5.5,7.0,8.5,,1,Draft pH screening interval; KVK Gumla must review.
+paddy,Paddy,धान,kharif,slope_deg,range,0,0,2,5,,1,Near-level land is a draft paddy preference; verify locally.
+paddy,Paddy,धान,kharif,hand_m,range,0,0,5,20,,1,Low HAND is a draft lowland proxy; verify locally.
+paddy,Paddy,धान,kharif,water_distance_m,range,0,0,250,1500,,1,Closer perennial water is preferred in this draft rule.
+paddy,Paddy,धान,kharif,groundwater_class,categorical,,,,,2|3,1,Moderate or high class is a draft water-access preference.
+paddy,Paddy,धान,kharif,rainfall_mm,range,600,1000,1800,2800,,1,Draft seasonal rainfall interval; not a Gumla observation.
+maize,Maize,मक्का,kharif,soil_texture_class,categorical,,,,,4|6|7|9,1,Draft loam and lighter texture preference; KVK review required.
+maize,Maize,मक्का,kharif,ph,range,4.5,5.5,7.5,8.5,,1,Draft pH screening interval; KVK Gumla must review.
+maize,Maize,मक्का,kharif,slope_deg,range,0,0,5,15,,1,Draft slope screening interval; KVK Gumla must review.
+maize,Maize,मक्का,kharif,hand_m,range,0,5,100,400,,1,Draft upland/lowland screening interval; verify locally.
+maize,Maize,मक्का,kharif,water_distance_m,range,0,0,500,2500,,1,Closer perennial water is preferred in this draft rule.
+maize,Maize,मक्का,kharif,groundwater_class,categorical,,,,,2|3,1,Moderate or high class is a draft water-access preference.
+maize,Maize,मक्का,kharif,rainfall_mm,range,300,600,1100,1800,,1,Draft seasonal rainfall interval; not a Gumla observation.
+finger_millet,Finger millet (madua),मड़ुआ,kharif,soil_texture_class,categorical,,,,,6|7|8|9|11,1,Draft lighter-texture preference; KVK Gumla must review.
+finger_millet,Finger millet (madua),मड़ुआ,kharif,ph,range,4.5,5.0,7.0,8.5,,1,Draft pH screening interval; KVK Gumla must review.
+finger_millet,Finger millet (madua),मड़ुआ,kharif,slope_deg,range,0,0,10,30,,1,Draft slope screening interval; KVK Gumla must review.
+finger_millet,Finger millet (madua),मड़ुआ,kharif,hand_m,range,0,10,150,500,,1,Draft upland preference; verify locally.
+finger_millet,Finger millet (madua),मड़ुआ,kharif,water_distance_m,range,0,0,1500,5000,,1,Water-distance weight is a draft screening rule.
+finger_millet,Finger millet (madua),मड़ुआ,kharif,groundwater_class,categorical,,,,,1|2|3,1,All classes receive equal draft eligibility; not a yield claim.
+finger_millet,Finger millet (madua),मड़ुआ,kharif,rainfall_mm,range,250,400,900,1700,,1,Draft seasonal rainfall interval; not a Gumla observation.
+pulses,Pulses (arhar/urad),दलहन (अरहर/उड़द),kharif,soil_texture_class,categorical,,,,,4|6|7|9,1,Draft texture screening interval; KVK Gumla must review.
+pulses,Pulses (arhar/urad),दलहन (अरहर/उड़द),kharif,ph,range,4.5,5.5,7.5,8.5,,1,Draft pH screening interval; KVK Gumla must review.
+pulses,Pulses (arhar/urad),दलहन (अरहर/उड़द),kharif,slope_deg,range,0,0,8,20,,1,Draft slope screening interval; KVK Gumla must review.
+pulses,Pulses (arhar/urad),दलहन (अरहर/उड़द),kharif,hand_m,range,0,5,120,350,,1,Draft drainage/upland screening interval; verify locally.
+pulses,Pulses (arhar/urad),दलहन (अरहर/उड़द),kharif,water_distance_m,range,0,0,1000,4000,,1,Water-distance weight is a draft screening rule.
+pulses,Pulses (arhar/urad),दलहन (अरहर/उड़द),kharif,groundwater_class,categorical,,,,,1|2|3,1,All classes receive equal draft eligibility; not a yield claim.
+pulses,Pulses (arhar/urad),दलहन (अरहर/उड़द),kharif,rainfall_mm,range,250,450,1000,1800,,1,Draft seasonal rainfall interval; not a Gumla observation.
+groundnut,Groundnut,मूंगफली,kharif,soil_texture_class,categorical,,,,,6|9|11,1,Draft lighter, well-drained texture preference; KVK review required.
+groundnut,Groundnut,मूंगफली,kharif,ph,range,4.5,5.5,7.0,8.0,,1,Draft pH screening interval; KVK Gumla must review.
+groundnut,Groundnut,मूंगफली,kharif,slope_deg,range,0,0,5,15,,1,Draft slope screening interval; KVK Gumla must review.
+groundnut,Groundnut,मूंगफली,kharif,hand_m,range,0,5,100,300,,1,Draft drainage/upland screening interval; verify locally.
+groundnut,Groundnut,मूंगफली,kharif,water_distance_m,range,0,0,1000,4000,,1,Water-distance weight is a draft screening rule.
+groundnut,Groundnut,मूंगफली,kharif,groundwater_class,categorical,,,,,1|2|3,1,All classes receive equal draft eligibility; not a yield claim.
+groundnut,Groundnut,मूंगफली,kharif,rainfall_mm,range,250,450,1000,1700,,1,Draft seasonal rainfall interval; not a Gumla observation.
+mustard,Mustard,सरसों,rabi,soil_texture_class,categorical,,,,,4|6|7|9|11,1,Draft texture screening interval; KVK Gumla must review.
+mustard,Mustard,सरसों,rabi,ph,range,4.5,5.5,7.5,8.5,,1,Draft pH screening interval; KVK Gumla must review.
+mustard,Mustard,सरसों,rabi,slope_deg,range,0,0,5,15,,1,Draft slope screening interval; KVK Gumla must review.
+mustard,Mustard,सरसों,rabi,hand_m,range,0,5,100,300,,1,Draft drainage/upland screening interval; verify locally.
+mustard,Mustard,सरसों,rabi,water_distance_m,range,0,0,750,3000,,1,Closer water is a draft supplemental-irrigation preference.
+mustard,Mustard,सरसों,rabi,groundwater_class,categorical,,,,,1|2|3,1,All classes receive equal draft eligibility; not a yield claim.
+mustard,Mustard,सरसों,rabi,rainfall_mm,range,0,50,300,700,,1,Draft rabi rainfall interval; irrigation needs are not represented by rainfall alone.
+wheat,Wheat (rabi),गेहूं (रबी),rabi,soil_texture_class,categorical,,,,,1|4|5|7,1,Draft finer loam texture preference; KVK Gumla must review.
+wheat,Wheat (rabi),गेहूं (रबी),rabi,ph,range,4.5,5.5,7.5,8.5,,1,Draft pH screening interval; KVK Gumla must review.
+wheat,Wheat (rabi),गेहूं (रबी),rabi,slope_deg,range,0,0,3,10,,1,Draft slope screening interval; KVK Gumla must review.
+wheat,Wheat (rabi),गेहूं (रबी),rabi,hand_m,range,0,0,80,250,,1,Draft drainage screening interval; verify locally.
+wheat,Wheat (rabi),गेहूं (रबी),rabi,water_distance_m,range,0,0,500,2500,,1,Closer water is a draft supplemental-irrigation preference.
+wheat,Wheat (rabi),गेहूं (रबी),rabi,groundwater_class,categorical,,,,,2|3,1,Moderate or high class is a draft water-access preference.
+wheat,Wheat (rabi),गेहूं (रबी),rabi,rainfall_mm,range,0,50,250,600,,1,Draft rabi rainfall interval; irrigation needs are not represented by rainfall alone.
+vegetables,Vegetables,सब्ज़ियाँ,kharif,soil_texture_class,categorical,,,,,4|6|7|9,1,Draft loam texture preference; KVK Gumla must review.
+vegetables,Vegetables,सब्ज़ियाँ,kharif,ph,range,4.5,5.5,7.5,8.5,,1,Draft pH screening interval; KVK Gumla must review.
+vegetables,Vegetables,सब्ज़ियाँ,kharif,slope_deg,range,0,0,3,10,,1,Draft slope screening interval; KVK Gumla must review.
+vegetables,Vegetables,सब्ज़ियाँ,kharif,hand_m,range,0,0,50,200,,1,Draft drainage screening interval; verify locally.
+vegetables,Vegetables,सब्ज़ियाँ,kharif,water_distance_m,range,0,0,250,1500,,1,Nearby water is a draft supplemental-irrigation preference.
+vegetables,Vegetables,सब्ज़ियाँ,kharif,groundwater_class,categorical,,,,,2|3,1,Moderate or high class is a draft water-access preference.
+vegetables,Vegetables,सब्ज़ियाँ,kharif,rainfall_mm,range,250,500,1000,1800,,1,Draft seasonal rainfall interval; not a Gumla observation.
+vegetables,Vegetables,सब्ज़ियाँ,rabi,soil_texture_class,categorical,,,,,4|6|7|9,1,Draft loam texture preference; KVK Gumla must review.
+vegetables,Vegetables,सब्ज़ियाँ,rabi,ph,range,4.5,5.5,7.5,8.5,,1,Draft pH screening interval; KVK Gumla must review.
+vegetables,Vegetables,सब्ज़ियाँ,rabi,slope_deg,range,0,0,3,10,,1,Draft slope screening interval; KVK Gumla must review.
+vegetables,Vegetables,सब्ज़ियाँ,rabi,hand_m,range,0,0,50,200,,1,Draft drainage screening interval; verify locally.
+vegetables,Vegetables,सब्ज़ियाँ,rabi,water_distance_m,range,0,0,250,1500,,1,Nearby water is a draft supplemental-irrigation preference.
+vegetables,Vegetables,सब्ज़ियाँ,rabi,groundwater_class,categorical,,,,,2|3,1,Moderate or high class is a draft water-access preference.
+vegetables,Vegetables,सब्ज़ियाँ,rabi,rainfall_mm,range,0,50,250,600,,1,Draft rabi rainfall interval; irrigation needs are not represented by rainfall alone.
+horticulture_mango,Mango horticulture,आम बागवानी,perennial,soil_texture_class,categorical,,,,,4|6|7|9,1,Draft texture screening interval; KVK Gumla must review.
+horticulture_mango,Mango horticulture,आम बागवानी,perennial,ph,range,4.5,5.5,7.5,8.5,,1,Draft pH screening interval; KVK Gumla must review.
+horticulture_mango,Mango horticulture,आम बागवानी,perennial,slope_deg,range,0,0,10,30,,1,Draft slope screening interval; KVK Gumla must review.
+horticulture_mango,Mango horticulture,आम बागवानी,perennial,hand_m,range,0,5,150,400,,1,Draft drainage/upland screening interval; verify locally.
+horticulture_mango,Mango horticulture,आम बागवानी,perennial,water_distance_m,range,0,0,1000,5000,,1,Water access is a draft establishment-period consideration.
+horticulture_mango,Mango horticulture,आम बागवानी,perennial,groundwater_class,categorical,,,,,1|2|3,1,All classes receive equal draft eligibility; no yield is inferred.
+horticulture_mango,Mango horticulture,आम बागवानी,perennial,rainfall_mm,range,300,700,1600,2500,,1,Draft annual rainfall screening interval; not a Gumla observation.

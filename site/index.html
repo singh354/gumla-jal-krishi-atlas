@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="hi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f4ed">
+  <meta name="description" content="गुमला जल-कृषि एटलस — गांवों, मौसम, मिट्टी और पानी की जानकारी।">
+  <title>गुमला जल-कृषि एटलस</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231f6f78'/%3E%3Cpath d='M32 10C25 22 17 31 17 40a15 15 0 0030 0c0-9-8-18-15-30z' fill='%23f5f4ed'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://unpkg.com">
+  <link rel="preconnect" href="https://tile.openstreetmap.org">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/@turf/turf@7.2.0/turf.min.js"></script>
+  <script defer src="config.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" data-i18n="brand">गुमला जल-कृषि एटलस</a>
+    <div class="top-actions">
+      <span class="live-badge"><span aria-hidden="true">●</span> <span data-i18n="liveSources">लाइव सार्वजनिक डेटा</span></span>
+      <button id="language-toggle" class="button button-light" type="button" data-i18n="languageButton">English</button>
+    </div>
+  </header>
+  <main>
+    <section class="intro">
+      <p class="eyebrow" data-i18n="eyebrow">गांव के लिए पानी और खेती की जानकारी</p>
+      <h1 data-i18n="heading">गुमला का जल-कृषि एटलस</h1>
+      <p class="intro-copy" data-i18n="intro">गांव चुनें या नक्शे पर टैप करें। मौसम, मिट्टी और आसपास की सुविधाएं देखें।</p>
+      <p id="sample-warning" class="sample-warning" data-i18n="noModelData">मॉडल मानचित्र अभी उपलब्ध नहीं हैं — कोई नमूना आंकड़ा नहीं दिखाया जा रहा है।</p>
+    </section>
+    <section class="toolbar" aria-label="Map tools" data-i18n-aria="mapTools">
+      <form id="village-search" class="search-form" role="search">
+        <label class="sr-only" for="village-input" data-i18n="searchLabel">गांव खोजें</label>
+        <div class="village-picker">
+          <input id="village-input" type="search" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="village-options" autocomplete="off" placeholder="गांव का नाम खोजें" data-i18n-placeholder="searchPlaceholder">
+          <button id="village-toggle" class="picker-toggle" type="button" aria-label="गांवों की सूची खोलें" data-i18n-aria="villageList" aria-expanded="false">▾</button>
+          <div id="village-options" class="village-options" role="listbox" data-i18n-aria="villageList" hidden></div>
+        </div>
+        <button class="button button-primary" type="submit" data-i18n="searchButton">खोजें</button>
+      </form>
+      <div class="tool-buttons">
+        <button id="locate-button" class="button button-light" type="button" data-i18n="locate">मेरी जगह</button>
+        <div class="radius-control">
+          <label for="radius-select" data-i18n="radiusLabel">दायरा</label>
+          <select id="radius-select" aria-label="क्षेत्र का दायरा" data-i18n-aria="radiusLabel">
+            <option value="5">5 km</option>
+            <option value="10">10 km</option>
+          </select>
+        </div>
+        <button id="print-button" class="button button-light" type="button" data-i18n="print">रिपोर्ट प्रिंट करें</button>
+      </div>
+    </section>
+    <p id="status-message" class="status-message" role="status" aria-live="polite"></p>
+    <section class="map-layout" aria-label="Map and area report" data-i18n-aria="mapSection">
+      <div class="map-column">
+        <div id="map" role="region" aria-label="Interactive map" data-i18n-aria="mapAria"></div>
+        <div class="map-tools">
+          <fieldset class="layer-panel">
+            <legend data-i18n="layersHeading">नक्शे की परतें</legend>
+            <label><input id="water-history-toggle" type="checkbox"><span data-i18n="waterHistory">जल इतिहास (1984–2024)</span></label>
+            <label><input id="villages-toggle" type="checkbox" checked><span data-i18n="villagePoints">OSM गांव / बस्तियां</span></label>
+            <label><input id="buyers-toggle" type="checkbox"><span data-i18n="buyerPoints">आसपास के खरीदार</span></label>
+          </fieldset>
+          <fieldset class="layer-panel soil-layer-panel">
+            <legend data-i18n="soilMapLayers">मिट्टी की नक्शा परतें</legend>
+            <label><input type="radio" name="soil-layer" value="none" checked><span data-i18n="soilMapOff">बंद</span></label>
+            <label><input type="radio" name="soil-layer" value="clay"><span data-i18n="clay">चिकनी मिट्टी (%)</span></label>
+            <label><input type="radio" name="soil-layer" value="sand"><span data-i18n="sand">रेत (%)</span></label>
+            <label><input type="radio" name="soil-layer" value="ph"><span data-i18n="ph">pH</span></label>
+          </fieldset>
+          <fieldset class="basemap-panel">
+            <legend data-i18n="basemapHeading">पृष्ठभूमि</legend>
+            <label><input type="radio" name="basemap" value="street" checked><span data-i18n="streetMap">सड़क नक्शा</span></label>
+            <label><input type="radio" name="basemap" value="satellite"><span data-i18n="satelliteMap">उपग्रह चित्र</span></label>
+            <label><input type="radio" name="basemap" value="eox"><span data-i18n="sentinelMap">Sentinel-2</span></label>
+          </fieldset>
+        </div>
+        <div class="map-legend">
+          <strong data-i18n="waterLegendTitle">JRC: 1984–2024 में पानी दिखने का समय</strong>
+          <span class="water-gradient" aria-hidden="true"></span>
+          <div class="legend-scale"><span>0%</span><span>100%</span></div>
+          <small data-i18n="waterLegendNote">पारदर्शी क्षेत्र का अर्थ शून्य नहीं; टाइल में डेटा/रंग उपलब्ध न हो सकता है।</small>
+        </div>
+      </div>
+      <aside id="report-card" class="village-card" aria-live="polite">
+        <h2 data-i18n="reportTitle">क्षेत्र रिपोर्ट</h2>
+        <p class="card-empty" data-i18n="reportEmpty">रिपोर्ट शुरू करने के लिए गांव चुनें, स्थान साझा करें या नक्शे पर टैप करें।</p>
+        <div id="report-content"></div>
+      </aside>
+    </section>
+    <details class="about-panel">
+      <summary data-i18n="aboutTitle">स्रोत और सावधानियां</summary>
+      <div class="about-copy">
+        <p data-i18n="aboutWhat">यह एटलस सार्वजनिक मानचित्र और मौसम/मिट्टी सेवाओं को दिखाता है। कृषि मॉडल की परतें अभी उपलब्ध नहीं हैं।</p>
+        <ul id="source-list" class="source-list"></ul>
+        <p id="data-as-of" class="data-as-of"></p>
+        <p class="warning" data-i18n="warning">मॉडल अनुमान निर्माण की अनुमति नहीं हैं। किसी भी काम से पहले जमीन पर जांच और ग्राम सभा की सहमति लें।</p>
+        <a id="feedback-link" href="https://docs.google.com/forms/d/e/REPLACE_WITH_YOUR_FORM_ID/viewform" target="_blank" rel="noopener noreferrer" data-i18n="feedback">गलत मानचित्र जानकारी बताएं</a>
+      </div>
+    </details>
+  </main>
+  <footer data-i18n="footer">गुमला जल-कृषि एटलस · स्थानीय ज्ञान सबसे महत्वपूर्ण है।</footer>
+</body>
+</html>
